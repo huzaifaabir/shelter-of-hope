@@ -58,6 +58,7 @@ function PaymentPendingPage() {
             lineHeight: 1.12,
             fontWeight: 800,
             letterSpacing: "-.04em",
+            color: "#FFFFFF",
           }}
         >
           Website Temporarily Unavailable
