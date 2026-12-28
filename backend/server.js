@@ -18,6 +18,11 @@ app.use(
     crossOriginResourcePolicy: {
       policy: "cross-origin",
     },
+    contentSecurityPolicy: {
+      directives: {
+        imgSrc: ["'self'", "data:", "blob:", "https:"],
+      },
+    },
   })
 );
 
