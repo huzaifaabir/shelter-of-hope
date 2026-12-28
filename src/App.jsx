@@ -3,7 +3,7 @@ import { lazy, Suspense } from "react";
 import abirLogo from "./assets/abir.png";
 
 // Temporary payment lock. Set this to false after payment is received.
-const SITE_LOCKED = true;
+const SITE_LOCKED = import.meta.env.VITE_SITE_LOCKED === "true";
 
 function PaymentPendingPage() {
   return (
