@@ -1,4 +1,6 @@
 const express = require("express");
+const path = require("path");
+const fs = require("fs");
 const cors = require("cors");
 const helmet = require("helmet");
 const rateLimit = require("express-rate-limit");
@@ -39,10 +41,6 @@ app.use(
   })
 );
 
-app.get("/", (req, res) => {
-  res.json({ ok: true, message: "Shelter of Hope API is running" });
-});
-
 app.get("/api/health", (req, res) => {
   const mongoose = require("mongoose");
 
@@ -73,6 +71,25 @@ app.use("/api/missing", missingRouter);
 app.use("/api/reports", require("./routes/reports"));
 app.use("/api/admin", require("./routes/admin"));
 app.use("/api", require("./routes/content"));
+
+const frontendDist = path.resolve(__dirname, "../dist");
+const frontendIndex = path.join(frontendDist, "index.html");
+
+// Serve the React/Vite website from the same Render domain as the API.
+if (fs.existsSync(frontendIndex)) {
+  app.use(express.static(frontendDist, { index: false, maxAge: "1d" }));
+  app.get("/", (req, res) => res.sendFile(frontendIndex));
+  app.use((req, res, next) => {
+    if (req.method === "GET" && !req.path.startsWith("/api/")) {
+      return res.sendFile(frontendIndex, (error) => error && next(error));
+    }
+    next();
+  });
+} else {
+  app.get("/", (req, res) => {
+    res.json({ ok: true, message: "Shelter of Hope API is running" });
+  });
+}
 
 app.use(notFound);
 app.use(errorHandler);
