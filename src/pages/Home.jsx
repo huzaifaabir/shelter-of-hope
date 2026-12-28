@@ -6,9 +6,9 @@ import { Loading, ErrorState } from "../components/Feedback";
 import { getHero, getContent } from "../services/heroService";
 import { listDonors } from "../services/donorService";
 import { useAsync } from "../lib/useAsync";
-import { BLOOD_GROUPS } from "../lib/constants";
+import { BLOOD_GROUPS, MISSING_STATUS } from "../lib/constants";
 import { listMissingPublic } from "../services/adminService";
-import { StatusBadge } from "./MissingChildren";
+
 import { toBn } from "../lib/bn";
 import Seo from "../components/Seo";
 
@@ -24,6 +24,20 @@ function extractItems(response) {
   if (Array.isArray(response?.data?.data)) return response.data.data;
   if (Array.isArray(response?.results)) return response.results;
   return [];
+}
+
+const statusStyles = {
+  missing: "bg-red-50 text-red-700",
+  investigating: "bg-amber-50 text-amber-700",
+  found: "bg-emerald-50 text-emerald-700",
+};
+
+function HomeStatusBadge({ status }) {
+  return (
+    <span className={`badge ${statusStyles[status] || "bg-slate-100 text-slate-700"}`}>
+      {MISSING_STATUS[status] || status}
+    </span>
+  );
 }
 
 const focus = [
@@ -246,7 +260,7 @@ export default function Home() {
                             <h3>
                               {person.name || "নাম উল্লেখ নেই"}
                             </h3>
-                            <StatusBadge s={person.status} />
+                            <HomeStatusBadge status={person.status} />
                           </div>
 
                           <p className="mt-1 text-sm text-muted">
