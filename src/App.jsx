@@ -100,9 +100,9 @@ import { Loading } from "./components/Feedback";
 import { RequireAuth, RequireStaff } from "./components/Guards";
 
 import Home from "./pages/Home";
-import About from "./pages/About";
-import Donors from "./pages/Donors";
-import AuthPage from "./pages/AuthPage";
+const About = lazy(() => import("./pages/About"));
+const Donors = lazy(() => import("./pages/Donors"));
+const AuthPage = lazy(() => import("./pages/AuthPage"));
 
 // Code-split everything that isn't on the landing path
 const DonorDetails = lazy(() => import("./pages/DonorDetails"));
