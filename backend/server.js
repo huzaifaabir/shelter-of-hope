@@ -20,6 +20,25 @@ app.use(
     },
     contentSecurityPolicy: {
       directives: {
+        // Firebase Authentication and Google sign-in require these endpoints.
+        connectSrc: [
+          "'self'",
+          "https://identitytoolkit.googleapis.com",
+          "https://securetoken.googleapis.com",
+          "https://www.googleapis.com",
+          "https://firebaseinstallations.googleapis.com",
+        ],
+        scriptSrc: [
+          "'self'",
+          "https://apis.google.com",
+          "https://www.gstatic.com",
+        ],
+        frameSrc: [
+          "'self'",
+          "https://shelter-of-hope-464e5.firebaseapp.com",
+          "https://accounts.google.com",
+          "https://apis.google.com",
+        ],
         imgSrc: ["'self'", "data:", "blob:", "https:"],
       },
     },
